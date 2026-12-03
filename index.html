@@ -5,8 +5,9 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
 
 <title>Building Inspection Portal</title>
 
@@ -16,7 +17,7 @@ content="width=device-width, initial-scale=1">
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Segoe UI,Arial,sans-serif;
+font-family:Segoe UI,sans-serif;
 }
 
 body{
@@ -29,11 +30,7 @@ background:#1F4E78;
 color:white;
 padding:20px;
 border-radius:15px;
-margin-bottom:20px;
-}
-
-.header h1{
-margin-bottom:5px;
+margin-bottom:15px;
 }
 
 .section{
@@ -44,160 +41,91 @@ margin-bottom:15px;
 box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 
-input,
-textarea,
-select{
-
+input{
 width:100%;
-
 padding:10px;
-
-margin-top:5px;
-
-margin-bottom:10px;
-
+margin:5px 0 10px;
 border:1px solid #ddd;
-
 border-radius:8px;
-
-}
-
-.room-grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(auto-fit,minmax(160px,1fr));
-
-gap:12px;
-
-}
-
-.room-card{
-
-background:white;
-
-padding:18px;
-
-border-radius:12px;
-
-cursor:pointer;
-
-box-shadow:
-0 2px 8px rgba(0,0,0,.1);
-
-text-align:center;
-
-}
-
-.room-card:hover{
-
-background:#e8f2ff;
-
-}
-
-.room-progress{
-
-font-size:12px;
-
-margin-top:5px;
-
-color:#666;
-
 }
 
 .progress{
-
 width:100%;
-
 height:22px;
-
 background:#ddd;
-
-border-radius:25px;
-
+border-radius:20px;
 overflow:hidden;
-
 margin-top:10px;
-
 }
 
 .progress-bar{
-
 height:100%;
-
 width:0%;
-
 background:#28a745;
-
 transition:.3s;
-
 }
 
-.checklist{
+.room-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(160px,1fr));
+gap:12px;
+}
 
+.room-card{
+background:white;
+border-radius:12px;
+padding:18px;
+cursor:pointer;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.room-card:hover{
+background:#eef7ff;
+}
+
+.room-progress{
+font-size:13px;
+margin-top:8px;
+color:#666;
+}
+
+.hidden{
 display:none;
-
 }
 
 .item{
-
 background:white;
-
 padding:12px;
-
 border-radius:10px;
-
 margin-bottom:10px;
-
-box-shadow:
-0 2px 8px rgba(0,0,0,.08);
-
+box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
 .discipline{
-
 background:#1F4E78;
-
 color:white;
-
 padding:10px;
-
-border-radius:10px;
-
-margin:
-15px 0 10px 0;
-
+border-radius:8px;
+margin:15px 0 10px;
 }
 
 .status-buttons{
-
 margin-top:10px;
-
 }
 
 .status-btn{
-
 border:none;
-
-padding:10px 14px;
-
-margin-right:5px;
-
-cursor:pointer;
-
+padding:8px 12px;
 border-radius:6px;
-
+cursor:pointer;
+margin-right:5px;
 opacity:.5;
-
 }
 
-.active{
-
+.status-btn.active{
 opacity:1;
-
-border:2px solid #000;
-
+border:2px solid black;
 }
 
 .ok{
@@ -216,100 +144,43 @@ color:white;
 }
 
 .back{
-
 background:#1F4E78;
-
 color:white;
-
-padding:10px 15px;
-
 border:none;
-
+padding:10px 15px;
 border-radius:8px;
-
 cursor:pointer;
-
 margin-bottom:15px;
-
 }
 
 .defect-room{
-
 margin-bottom:20px;
-
 }
 
 .defect-card{
-
-background:#fff3f3;
-
-border-left:5px solid #dc3545;
-
+background:#fff1f1;
+border-left:5px solid red;
 padding:12px;
-
-border-radius:8px;
-
-margin-top:10px;
-
-}
-
-.defect-actions{
-
 margin-top:8px;
-
+border-radius:8px;
 }
 
 .small-btn{
-
-background:#ddd;
-
-padding:6px 10px;
-
 border:none;
-
+padding:6px 10px;
+cursor:pointer;
 border-radius:5px;
-
-cursor:pointer;
-
+margin-top:10px;
 margin-right:5px;
-
 }
 
-.navbar{
-
-position:sticky;
-
-bottom:0;
-
-display:flex;
-
-justify-content:space-around;
-
-background:white;
-
-padding:10px;
-
-border-radius:15px;
-
-box-shadow:
-0 -3px 10px rgba(0,0,0,.12);
-
-margin-top:20px;
-
+.edit-btn{
+background:#ffc107;
 }
 
-.nav-tab{
-
-cursor:pointer;
-
-font-size:13px;
-
-text-align:center;
-
-}
-
-.hidden{
-display:none;
+.delete-btn{
+background:#dc3545;
+color:white;
 }
 
 </style>
@@ -336,7 +207,7 @@ placeholder="Project Name">
 
 <input
 id="tower"
-placeholder="Tower / Building">
+placeholder="Tower / Tower Name">
 
 <input
 id="unitNo"
@@ -354,21 +225,16 @@ placeholder="Inspector Name">
 
 <div class="section">
 
-<h3>Overall Progress</h3>
+<h3>Inspection Progress</h3>
 
 <p>
 
 Completed:
-
-<span id="completed">
-0
-</span>
+<span id="completed">0</span>
 
 /
 
-<span id="total">
-0
-</span>
+<span id="total">0</span>
 
 </p>
 
@@ -384,13 +250,8 @@ class="progress-bar">
 
 <p style="margin-top:10px">
 
-Overall Completion:
-
-<span id="percent">
-0
-</span>
-
-%
+Completion:
+<span id="percent">0</span>%
 
 </p>
 
@@ -398,8 +259,9 @@ Overall Completion:
 
 <div id="roomsView">
 
-<div class="room-grid"
-id="roomGrid">
+<div
+id="roomGrid"
+class="room-grid">
 
 </div>
 
@@ -407,7 +269,7 @@ id="roomGrid">
 
 <div
 id="inspectionView"
-class="checklist">
+class="hidden">
 
 <button
 class="back"
@@ -419,15 +281,13 @@ onclick="showRooms()">
 
 <h2 id="roomTitle"></h2>
 
-<div id="roomItems">
+<br>
+
+<div id="roomItems"></div>
 
 </div>
 
-</div>
-
-<div
-id="defectsView"
-class="section">
+<div class="section">
 
 <h2>⚠ Defect Register</h2>
 
@@ -439,9 +299,8 @@ No defects found.
 
 </div>
 
-<script>
-
 <script src="checklist.js"></script>
+
 <script>
 
 let inspectionData =
@@ -458,9 +317,10 @@ localStorage.getItem(
 )
 ) || [];
 
-let completed = 0;
 let total = 0;
-  for(const room in checklist){
+let completed = 0;
+
+for(const room in checklist){
 
 for(const discipline in checklist[room]){
 
@@ -490,24 +350,17 @@ for(const room in checklist){
 
 let roomTotal = 0;
 
-for(
-const discipline
-in checklist[room]
-){
+for(const discipline in checklist[room]){
 
 roomTotal +=
-checklist[room]
-[discipline]
+checklist[room][discipline]
 .length;
 
 }
 
 let roomDone = 0;
 
-for(
-const key
-in inspectionData
-){
+for(const key in inspectionData){
 
 if(
 key.startsWith(room+"|")
@@ -518,20 +371,16 @@ roomDone++;
 }
 
 const card =
-document.createElement(
-"div"
-);
+document.createElement("div");
 
 card.className =
 "room-card";
 
-card.innerHTML =
+card.innerHTML = `
 
-`
 <h3>${room}</h3>
 
-<div
-class="room-progress">
+<div class="room-progress">
 
 ${roomDone}
 /
@@ -540,27 +389,11 @@ Complete
 
 </div>
 
-</br>
-
-<div>
-
-${Math.round(
-(roomDone/
-roomTotal)
-*100
-) || 0}%
-
-</div>
 `;
 
-card.onclick=()=>{
+card.onclick=()=>openRoom(room);
 
-openRoom(room);
-
-};
-
-roomGrid
-.appendChild(card);
+roomGrid.appendChild(card);
 
 }
 
@@ -572,145 +405,94 @@ document
 .getElementById(
 "roomsView"
 )
-.style.display=
-"none";
+.classList.add(
+"hidden"
+);
 
 document
 .getElementById(
 "inspectionView"
 )
-.style.display=
-"block";
+.classList.remove(
+"hidden"
+);
 
 document
 .getElementById(
 "roomTitle"
 )
-.innerText=
-room;
+.innerText = room;
 
-const container =
+const roomItems =
 document
 .getElementById(
 "roomItems"
 );
 
-container.innerHTML =
-"";
+roomItems.innerHTML="";
 
-for(
-const discipline
-in checklist[room]
-){
+for(const discipline in checklist[room]){
 
 const heading =
-document
-.createElement(
-"div"
-);
+document.createElement("div");
 
 heading.className =
 "discipline";
 
-heading.innerHTML =
+heading.innerText =
 discipline;
 
-container
+roomItems
 .appendChild(
 heading
 );
 
-checklist[room]
-[discipline]
+checklist[room][discipline]
 .forEach(item=>{
 
 const key =
-room +
-"|" +
-discipline +
-"|" +
+room+"|"+
+discipline+"|"+
 item;
 
 const status =
-inspectionData[
-key
-];
+inspectionData[key];
 
 const div =
-document
-.createElement(
-"div"
-);
+document.createElement("div");
 
 div.className =
 "item";
 
-div.innerHTML =
+div.innerHTML = `
 
-`
 <h4>${item}</h4>
 
 <div class="status-buttons">
 
 <button
-class="
-status-btn
-ok
-${status==="OK"?
-"active":
-""}
-"
-onclick="
-setStatus(
-'${key}',
-'OK',
-this
-)">
+class="status-btn ok ${status==="OK"?"active":""}"
+onclick="setStatus('${key}','OK',this)">
 ✅ OK
 </button>
 
 <button
-class="
-status-btn
-defect
-${status==="DEFECT"?
-"active":
-""}
-"
-onclick="
-reportDefect(
-'${room}',
-'${item}',
-'${key}',
-this
-)">
+class="status-btn defect ${status==="DEFECT"?"active":""}"
+onclick="reportDefect('${room}','${item}','${key}',this)">
 ❌ Defect
 </button>
 
 <button
-class="
-status-btn
-na
-${status==="NA"?
-"active":
-""}
-"
-onclick="
-setStatus(
-'${key}',
-'NA',
-this
-)">
+class="status-btn na ${status==="NA"?"active":""}"
+onclick="setStatus('${key}','NA',this)">
 ⚪ N/A
 </button>
 
 </div>
+
 `;
 
-container
-.appendChild(
-div
-);
+roomItems.appendChild(div);
 
 });
 
@@ -724,15 +506,17 @@ document
 .getElementById(
 "roomsView"
 )
-.style.display=
-"block";
+.classList.remove(
+"hidden"
+);
 
 document
 .getElementById(
 "inspectionView"
 )
-.style.display=
-"none";
+.classList.add(
+"hidden"
+);
 
 renderRooms();
 
@@ -744,40 +528,22 @@ status,
 button
 ){
 
-inspectionData[
-key
-] = status;
+inspectionData[key]=status;
 
-localStorage
-.setItem(
+localStorage.setItem(
 "inspectionData",
 JSON.stringify(
 inspectionData
 )
 );
 
-const parent =
-button
-.parentElement;
-
-parent
-.querySelectorAll(
-".status-btn"
-)
+button.parentElement
+.querySelectorAll("button")
 .forEach(btn=>{
-
-btn.classList
-.remove(
-"active"
-);
-
+btn.classList.remove("active");
 });
 
-button
-.classList
-.add(
-"active"
-);
+button.classList.add("active");
 
 updateProgress();
 
@@ -794,115 +560,65 @@ button
 
 const remark =
 prompt(
-"Describe Defect:"
+"Describe defect:"
 );
 
-if(
-!remark
-)
-return;
+if(!remark) return;
 
-let severity =
+const severity =
 prompt(
 "Severity: Critical / Major / Minor"
-);
+) || "Major";
 
-if(
-!severity
-)
-severity =
-"Major";
+inspectionData[key]="DEFECT";
 
-const oldIndex =
+const existing =
 defects.findIndex(
 d=>d.key===key
 );
 
-if(
-oldIndex>=0
-){
-
-defects[
-oldIndex
-] = {
-
+const defectData={
 room,
 item,
 key,
 remark,
 severity
-
 };
 
+if(existing>=0){
+defects[existing]=defectData;
 }else{
-
-defects.push({
-
-room,
-item,
-key,
-remark,
-severity
-
-});
-
+defects.push(defectData);
 }
 
-inspectionData[
-key
-] =
-"DEFECT";
-
-localStorage
-.setItem(
+localStorage.setItem(
 "inspectionData",
 JSON.stringify(
 inspectionData
 )
 );
 
-localStorage
-.setItem(
+localStorage.setItem(
 "inspectionDefects",
 JSON.stringify(
 defects
 )
 );
 
-const parent =
-button
-.parentElement;
-
-parent
-.querySelectorAll(
-".status-btn"
-)
+button.parentElement
+.querySelectorAll("button")
 .forEach(btn=>{
-
-btn.classList
-.remove(
-"active"
-);
-
+btn.classList.remove("active");
 });
 
-button
-.classList
-.add(
-"active"
-);
-
-updateDefects();
+button.classList.add("active");
 
 updateProgress();
-
-renderRooms();
+updateDefects();
 
 }
 
-function editDefect(
-index
-){
+function editDefect(index){
 
 const defect =
 defects[index];
@@ -913,9 +629,7 @@ prompt(
 defect.remark
 );
 
-if(
-remark===null
-)
+if(remark===null)
 return;
 
 const severity =
@@ -924,40 +638,29 @@ prompt(
 defect.severity
 );
 
-if(
-severity===null
-)
+if(severity===null)
 return;
 
-defects[index]
-.remark =
+defect.remark=
 remark;
-
-defects[index]
-.severity =
+defect.severity=
 severity;
 
-localStorage
-.setItem(
+localStorage.setItem(
 "inspectionDefects",
-JSON.stringify(
-defects
-)
+JSON.stringify(defects)
 );
 
 updateDefects();
 
 }
 
-function deleteDefect(
-index
-){
+function deleteDefect(index){
 
 const defect =
 defects[index];
 
-delete
-inspectionData[
+delete inspectionData[
 defect.key
 ];
 
@@ -966,26 +669,22 @@ index,
 1
 );
 
-localStorage
-.setItem(
-"inspectionDefects",
-JSON.stringify(
-defects
-)
-);
-
-localStorage
-.setItem(
+localStorage.setItem(
 "inspectionData",
 JSON.stringify(
 inspectionData
 )
 );
 
+localStorage.setItem(
+"inspectionDefects",
+JSON.stringify(
+defects
+)
+);
+
 updateDefects();
-
 updateProgress();
-
 renderRooms();
 
 }
@@ -993,101 +692,56 @@ renderRooms();
 function updateDefects(){
 
 const list =
-document
-.getElementById(
+document.getElementById(
 "defectList"
 );
 
-if(
-defects.length===0
-){
+if(defects.length===0){
 
-list.innerHTML=
+list.innerHTML =
 "No defects found.";
 
 return;
 
 }
 
-list.innerHTML=
-"";
+list.innerHTML="";
 
-const grouped =
-{};
+const grouped={};
 
-defects.forEach(
-defect=>{
+defects.forEach(defect=>{
 
-if(
-!grouped[
-defect.room
-]
-){
-
-grouped[
-defect.room
-] = [];
-
+if(!grouped[defect.room]){
+grouped[defect.room]=[];
 }
 
-grouped[
-defect.room
-]
-.push(
-defect
-);
+grouped[defect.room]
+.push(defect);
 
 });
 
-for(
-const room
-in grouped
-){
+for(const room in grouped){
 
 const roomDiv =
-document
-.createElement(
-"div"
-);
+document.createElement("div");
 
 roomDiv.className =
 "defect-room";
 
-roomDiv.innerHTML =
+roomDiv.innerHTML=
+`<h3>${room}</h3>`;
 
-`
-<h3>
-${room}
-(
-${grouped[
-room
-].length}
-)
-</h3>
-`;
-
-grouped[
-room
-].forEach(
-defect=>{
+grouped[room]
+.forEach(defect=>{
 
 const index =
-defects
-.indexOf(
-defect
-);
+defects.indexOf(defect);
 
-roomDiv
-.innerHTML +=
+roomDiv.innerHTML += `
 
-`
-<div
-class=
-"defect-card">
+<div class="defect-card">
 
-<b>
-${defect.item}
-</b>
+<b>${defect.item}</b>
 
 <br>
 
@@ -1098,47 +752,31 @@ ${defect.severity}
 
 ${defect.remark}
 
-<div
-class=
-"defect-actions">
+<br>
 
 <button
-class=
-"small-btn"
+class="small-btn edit-btn"
+onclick="editDefect(${index})">
 
-onclick=
-"editDefect(
-${index}
-)">
-
-✏ Edit
+Edit
 
 </button>
 
 <button
-class=
-"small-btn"
+class="small-btn delete-btn"
+onclick="deleteDefect(${index})">
 
-onclick=
-"deleteDefect(
-${index}
-)">
-
-🗑 Delete
+Delete
 
 </button>
 
 </div>
 
-</div>
 `;
 
 });
 
-list
-.appendChild(
-roomDiv
-);
+list.appendChild(roomDiv);
 
 }
 
@@ -1147,11 +785,9 @@ roomDiv
 function updateProgress(){
 
 completed =
-Object
-.keys(
+Object.keys(
 inspectionData
-)
-.length;
+).length;
 
 document
 .getElementById(
@@ -1161,140 +797,31 @@ document
 completed;
 
 const percent =
-(
-completed/
-total
-)
-*100;
+(total===0)
+?0:
+(completed/total)*100;
 
 document
 .getElementById(
 "percent"
 )
 .innerText =
-percent
-.toFixed(1);
+percent.toFixed(1);
 
 document
 .getElementById(
 "progressBar"
 )
 .style.width =
-percent +
-"%";
+percent+"%";
 
 }
 
 updateProgress();
-
 updateDefects();
-
 renderRooms();
-
-document
-.querySelectorAll(
-"input"
-)
-.forEach(
-input=>{
-
-input
-.addEventListener(
-"change",
-()=>{
-
-const data = {
-
-project:
-document
-.getElementById(
-"projectName"
-).value,
-
-tower:
-document
-.getElementById(
-"tower"
-).value,
-
-unit:
-document
-.getElementById(
-"unitNo"
-).value,
-
-owner:
-document
-.getElementById(
-"ownerName"
-).value,
-
-inspector:
-document
-.getElementById(
-"inspectorName"
-).value
-
-};
-
-localStorage
-.setItem(
-"propertyData",
-JSON.stringify(
-data
-)
-);
-
-});
-
-});
-
-const propertyData =
-JSON.parse(
-localStorage
-.getItem(
-"propertyData"
-)
-) || {};
-
-document
-.getElementById(
-"projectName"
-).value =
-propertyData.project
-|| "";
-
-document
-.getElementById(
-"tower"
-).value =
-propertyData.tower
-|| "";
-
-document
-.getElementById(
-"unitNo"
-).value =
-propertyData.unit
-|| "";
-
-document
-.getElementById(
-"ownerName"
-).value =
-propertyData.owner
-|| "";
-
-document
-.getElementById(
-"inspectorName"
-).value =
-propertyData.inspector
-|| "";
 
 </script>
 
 </body>
-
 </html>
-  
