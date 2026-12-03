@@ -197,7 +197,17 @@ onclick="showRooms()">
 <div id="roomItems"></div>
 
 </div>
+<div id="defectPanel"
+style="
+display:none;
+margin-top:20px;
+">
 
+<h2>⚠ Defect Register</h2>
+
+<div id="defectList"></div>
+
+</div>
 <script>
 
 const checklist = {
@@ -264,6 +274,18 @@ const checklist = {
 let completed = 0;
 let total = 0;
 
+let defects = [];
+  const saved =
+localStorage.getItem(
+"inspectionDefects"
+);
+
+if(saved){
+
+defects =
+JSON.parse(saved);
+
+}
 for(let room in checklist){
 
 total += checklist[room].length;
@@ -333,7 +355,11 @@ OK
 
 <button
 class="defect"
-onclick="mark(this)">
+onclick="reportDefect(
+this,
+'${room}',
+'${item}'
+)">
 
 DEFECT
 
@@ -399,7 +425,106 @@ document
 percentage+"%";
 
 }
+function reportDefect(
+button,
+room,
+item
+){
 
+const remark =
+prompt(
+"Describe the defect:"
+);
+
+if(!remark) return;
+
+defects.push({
+
+room,
+item,
+remark
+
+});
+
+localStorage.setItem(
+"inspectionDefects",
+JSON.stringify(
+defects
+)
+);
+
+mark(button);
+
+updateDefectRegister();
+
+}function updateDefectRegister(){
+
+const panel =
+document.getElementById(
+"defectPanel"
+);
+
+panel.style.display="block";
+
+const list =
+document.getElementById(
+"defectList"
+);
+
+list.innerHTML="";
+
+defects.forEach(
+(defect,index)=>{
+
+const card =
+document.createElement("div");
+
+card.className =
+"item";
+
+card.innerHTML =
+
+`
+<b>#${index+1}</b>
+
+<br>
+
+Room:
+${defect.room}
+
+<br>
+
+Item:
+${defect.item}
+
+<br>
+
+Remark:
+${defect.remark}
+`;
+
+list.appendChild(card);
+
+});
+
+}
+  textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+#defectPanel{
+background:white;
+padding:15px;
+border-radius:15px;
+}
+
+#defectList .item{
+border-left:4px solid red;
+}
+
+  
 </script>
 
 </body>
