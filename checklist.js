@@ -168,5 +168,5 @@ const checklist = {
 "Granite Grouting"
 ]
 
-},
+}
 
