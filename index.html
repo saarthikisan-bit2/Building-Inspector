@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
 
 <title>Building Inspection Portal</title>
 
@@ -12,11 +16,11 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
+font-family:Segoe UI,Arial,sans-serif;
 }
 
 body{
-background:#f4f6f9;
+background:#f4f7fb;
 padding:15px;
 }
 
@@ -25,83 +29,175 @@ background:#1F4E78;
 color:white;
 padding:20px;
 border-radius:15px;
-margin-bottom:15px;
+margin-bottom:20px;
 }
 
-.summary,
-.form-card,
-#defectPanel{
+.header h1{
+margin-bottom:5px;
+}
+
+.section{
 background:white;
 padding:15px;
 border-radius:15px;
 margin-bottom:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 
-input,select,textarea{
+input,
+textarea,
+select{
+
 width:100%;
+
 padding:10px;
+
 margin-top:5px;
+
 margin-bottom:10px;
-border:1px solid #ccc;
-border-radius:6px;
-}
 
-.progress{
-width:100%;
-background:#ddd;
-height:24px;
-border-radius:50px;
-overflow:hidden;
-margin-top:10px;
-}
+border:1px solid #ddd;
 
-.progress-bar{
-width:0%;
-height:100%;
-background:#28a745;
-transition:.3s;
+border-radius:8px;
+
 }
 
 .room-grid{
+
 display:grid;
+
 grid-template-columns:
-repeat(auto-fit,minmax(150px,1fr));
+repeat(auto-fit,minmax(160px,1fr));
+
 gap:12px;
+
 }
 
 .room-card{
+
 background:white;
-padding:20px;
+
+padding:18px;
+
 border-radius:12px;
-text-align:center;
+
 cursor:pointer;
-font-weight:bold;
-box-shadow:0 2px 6px rgba(0,0,0,.1);
+
+box-shadow:
+0 2px 8px rgba(0,0,0,.1);
+
+text-align:center;
+
 }
 
 .room-card:hover{
-background:#eaf3ff;
+
+background:#e8f2ff;
+
+}
+
+.room-progress{
+
+font-size:12px;
+
+margin-top:5px;
+
+color:#666;
+
+}
+
+.progress{
+
+width:100%;
+
+height:22px;
+
+background:#ddd;
+
+border-radius:25px;
+
+overflow:hidden;
+
+margin-top:10px;
+
+}
+
+.progress-bar{
+
+height:100%;
+
+width:0%;
+
+background:#28a745;
+
+transition:.3s;
+
 }
 
 .checklist{
+
 display:none;
-margin-top:20px;
+
 }
 
 .item{
+
 background:white;
+
 padding:12px;
-border-radius:8px;
+
+border-radius:10px;
+
 margin-bottom:10px;
+
+box-shadow:
+0 2px 8px rgba(0,0,0,.08);
+
 }
 
-button{
+.discipline{
+
+background:#1F4E78;
+
+color:white;
+
+padding:10px;
+
+border-radius:10px;
+
+margin:
+15px 0 10px 0;
+
+}
+
+.status-buttons{
+
+margin-top:10px;
+
+}
+
+.status-btn{
+
 border:none;
-padding:10px 15px;
-border-radius:6px;
-cursor:pointer;
+
+padding:10px 14px;
+
 margin-right:5px;
-margin-top:5px;
+
+cursor:pointer;
+
+border-radius:6px;
+
+opacity:.5;
+
+}
+
+.active{
+
+opacity:1;
+
+border:2px solid #000;
+
 }
 
 .ok{
@@ -120,82 +216,225 @@ color:white;
 }
 
 .back{
+
 background:#1F4E78;
+
 color:white;
+
+padding:10px 15px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
 margin-bottom:15px;
+
+}
+
+.defect-room{
+
+margin-bottom:20px;
+
 }
 
 .defect-card{
-border-left:5px solid red;
-background:#fff7f7;
-padding:10px;
-margin-top:10px;
+
+background:#fff3f3;
+
+border-left:5px solid #dc3545;
+
+padding:12px;
+
 border-radius:8px;
+
+margin-top:10px;
+
+}
+
+.defect-actions{
+
+margin-top:8px;
+
+}
+
+.small-btn{
+
+background:#ddd;
+
+padding:6px 10px;
+
+border:none;
+
+border-radius:5px;
+
+cursor:pointer;
+
+margin-right:5px;
+
+}
+
+.navbar{
+
+position:sticky;
+
+bottom:0;
+
+display:flex;
+
+justify-content:space-around;
+
+background:white;
+
+padding:10px;
+
+border-radius:15px;
+
+box-shadow:
+0 -3px 10px rgba(0,0,0,.12);
+
+margin-top:20px;
+
+}
+
+.nav-tab{
+
+cursor:pointer;
+
+font-size:13px;
+
+text-align:center;
+
+}
+
+.hidden{
+display:none;
 }
 
 </style>
+
 </head>
+
 <body>
 
 <div class="header">
+
 <h1>🏗 Building Inspection Portal</h1>
-<p>Building Handover Inspection System</p>
+
+<p>Digital Building Handover Inspection System</p>
+
 </div>
 
-<div class="form-card">
+<div class="section">
 
 <h3>Property Details</h3>
 
-<input id="projectName" placeholder="Project Name">
+<input
+id="projectName"
+placeholder="Project Name">
 
-<input id="unitNo" placeholder="Flat / Villa Number">
+<input
+id="tower"
+placeholder="Tower / Building">
 
-<input id="inspectorName" placeholder="Inspector Name">
+<input
+id="unitNo"
+placeholder="Flat / Unit Number">
+
+<input
+id="ownerName"
+placeholder="Owner Name">
+
+<input
+id="inspectorName"
+placeholder="Inspector Name">
 
 </div>
 
-<div class="summary">
+<div class="section">
 
-<h3>Inspection Progress</h3>
+<h3>Overall Progress</h3>
 
 <p>
+
 Completed:
-<span id="completed">0</span>
+
+<span id="completed">
+0
+</span>
+
 /
-<span id="total">0</span>
+
+<span id="total">
+0
+</span>
+
 </p>
 
 <div class="progress">
-<div id="progressBar" class="progress-bar"></div>
+
+<div
+id="progressBar"
+class="progress-bar">
+
 </div>
 
-<p style="margin-top:10px;">
-Completion:
-<span id="percent">0</span>%
+</div>
+
+<p style="margin-top:10px">
+
+Overall Completion:
+
+<span id="percent">
+0
+</span>
+
+%
+
 </p>
 
 </div>
 
-<div id="rooms" class="room-grid"></div>
+<div id="roomsView">
 
-<div id="checklist" class="checklist">
+<div class="room-grid"
+id="roomGrid">
 
-<button class="back" onclick="showRooms()">
+</div>
+
+</div>
+
+<div
+id="inspectionView"
+class="checklist">
+
+<button
+class="back"
+onclick="showRooms()">
+
 ← Back To Rooms
+
 </button>
 
 <h2 id="roomTitle"></h2>
 
-<div id="roomItems"></div>
+<div id="roomItems">
 
 </div>
 
-<div id="defectPanel">
+</div>
+
+<div
+id="defectsView"
+class="section">
 
 <h2>⚠ Defect Register</h2>
 
 <div id="defectList">
-No defects recorded.
+
+No defects found.
+
 </div>
 
 </div>
@@ -204,7 +443,10 @@ No defects recorded.
 
 const checklist = {
 
-"🚪 Entrance":[
+"🚪 Entrance":{
+
+"Carpentry":[
+
 "Door Alignment",
 "Painting",
 "Polish",
@@ -214,251 +456,935 @@ const checklist = {
 "Door Bell",
 "Door Stopper",
 "Tower Bolt"
+
 ],
 
-"🛋 Hall":[
+"Civil":[
+
+"Wall Paint"
+
+]
+
+},
+
+"🛋 Hall":{
+
+"Civil":[
+
 "Tile Alignment",
 "Grouting",
 "Broken Tiles",
 "Putty",
 "Paint",
-"Skirting",
+"Skirting"
+
+],
+
+"Electrical":[
+
 "Fan-1",
 "Fan-2",
 "Lights",
 "Switch Boards",
-"UPVC Door"
+"DB Box Door"
+
 ],
 
-"🍳 Kitchen":[
+"UPVC":[
+
+"Alignment",
+"Glass Condition",
+"Lock",
+"Mosquito Net"
+
+]
+
+},
+
+"🍳 Kitchen":{
+
+"Civil":[
+
 "Granite",
+"Tiles",
+"Putty",
+"Paint"
+
+],
+
+"Plumbing":[
+
 "Sink",
 "RO Connection",
-"Geyser Connection",
-"Cabinets",
+"RO Dispenser",
+"Geyser Connection"
+
+],
+
+"Electrical":[
+
+"Fan",
+"Lights",
+"Switch Boards",
 "Exhaust"
-],
 
-"🛏 Bedroom 1":[
-"Wardrobe",
-"Mirror",
-"Window Lock",
-"Paint",
-"Tiles"
-],
-
-"🛏 Master Bedroom":[
-"Wardrobe",
-"Mirror",
-"Paint",
-"Fan",
-"Lights"
-],
-
-"🛏 Guest Bedroom":[
-"Wardrobe",
-"Mirror",
-"Paint",
-"Fan",
-"Lights"
 ]
+
+}
 
 };
 
-let completed = 0;
-let total = 0;
+let inspectionData =
+JSON.parse(
+localStorage.getItem(
+"inspectionData"
+)
+) || {};
 
 let defects =
 JSON.parse(
-localStorage.getItem("inspectionDefects")
+localStorage.getItem(
+"inspectionDefects"
+)
 ) || [];
 
-for(let room in checklist){
-total += checklist[room].length;
+let completed = 0;
+let total = 0;
+  for(const room in checklist){
+
+for(const discipline in checklist[room]){
+
+total +=
+checklist[room][discipline]
+.length;
+
 }
 
-document.getElementById("total").innerText =
-total;
+}
 
-const roomsDiv =
-document.getElementById("rooms");
+document
+.getElementById("total")
+.innerText = total;
 
-for(let room in checklist){
+const roomGrid =
+document
+.getElementById(
+"roomGrid"
+);
+
+function renderRooms(){
+
+roomGrid.innerHTML="";
+
+for(const room in checklist){
+
+let roomTotal = 0;
+
+for(
+const discipline
+in checklist[room]
+){
+
+roomTotal +=
+checklist[room]
+[discipline]
+.length;
+
+}
+
+let roomDone = 0;
+
+for(
+const key
+in inspectionData
+){
+
+if(
+key.startsWith(room+"|")
+){
+roomDone++;
+}
+
+}
 
 const card =
-document.createElement("div");
+document.createElement(
+"div"
+);
 
-card.className = "room-card";
+card.className =
+"room-card";
 
-card.innerHTML = room;
+card.innerHTML =
 
-card.onclick = ()=>openRoom(room);
+`
+<h3>${room}</h3>
 
-roomsDiv.appendChild(card);
+<div
+class="room-progress">
+
+${roomDone}
+/
+${roomTotal}
+Complete
+
+</div>
+
+</br>
+
+<div>
+
+${Math.round(
+(roomDone/
+roomTotal)
+*100
+) || 0}%
+
+</div>
+`;
+
+card.onclick=()=>{
+
+openRoom(room);
+
+};
+
+roomGrid
+.appendChild(card);
+
+}
 
 }
 
 function openRoom(room){
 
-roomsDiv.style.display="none";
+document
+.getElementById(
+"roomsView"
+)
+.style.display=
+"none";
 
-document.getElementById("checklist")
-.style.display="block";
+document
+.getElementById(
+"inspectionView"
+)
+.style.display=
+"block";
 
-document.getElementById("roomTitle")
-.innerText = room;
+document
+.getElementById(
+"roomTitle"
+)
+.innerText=
+room;
 
 const container =
-document.getElementById("roomItems");
+document
+.getElementById(
+"roomItems"
+);
 
-container.innerHTML="";
+container.innerHTML =
+"";
 
-checklist[room].forEach(item=>{
+for(
+const discipline
+in checklist[room]
+){
+
+const heading =
+document
+.createElement(
+"div"
+);
+
+heading.className =
+"discipline";
+
+heading.innerHTML =
+discipline;
+
+container
+.appendChild(
+heading
+);
+
+checklist[room]
+[discipline]
+.forEach(item=>{
+
+const key =
+room +
+"|" +
+discipline +
+"|" +
+item;
+
+const status =
+inspectionData[
+key
+];
 
 const div =
-document.createElement("div");
+document
+.createElement(
+"div"
+);
 
-div.className="item";
+div.className =
+"item";
 
-div.innerHTML = `
+div.innerHTML =
+
+`
 <h4>${item}</h4>
 
-<button class="ok"
-onclick="mark(this)">
+<div class="status-buttons">
+
+<button
+class="
+status-btn
+ok
+${status==="OK"?
+"active":
+""}
+"
+onclick="
+setStatus(
+'${key}',
+'OK',
+this
+)">
 ✅ OK
 </button>
 
-<button class="defect"
-onclick="reportDefect(this,'${room}','${item}')">
+<button
+class="
+status-btn
+defect
+${status==="DEFECT"?
+"active":
+""}
+"
+onclick="
+reportDefect(
+'${room}',
+'${item}',
+'${key}',
+this
+)">
 ❌ Defect
 </button>
 
-<button class="na"
-onclick="mark(this)">
+<button
+class="
+status-btn
+na
+${status==="NA"?
+"active":
+""}
+"
+onclick="
+setStatus(
+'${key}',
+'NA',
+this
+)">
 ⚪ N/A
 </button>
+
+</div>
 `;
 
-container.appendChild(div);
+container
+.appendChild(
+div
+);
 
 });
+
+}
 
 }
 
 function showRooms(){
 
-roomsDiv.style.display="grid";
+document
+.getElementById(
+"roomsView"
+)
+.style.display=
+"block";
 
-document.getElementById("checklist")
-.style.display="none";
+document
+.getElementById(
+"inspectionView"
+)
+.style.display=
+"none";
+
+renderRooms();
 
 }
 
-function mark(button){
+function setStatus(
+key,
+status,
+button
+){
 
-if(button.dataset.done) return;
+inspectionData[
+key
+] = status;
 
-button.dataset.done = true;
+localStorage
+.setItem(
+"inspectionData",
+JSON.stringify(
+inspectionData
+)
+);
 
-completed++;
+const parent =
+button
+.parentElement;
 
-const percentage =
-(completed/total)*100;
+parent
+.querySelectorAll(
+".status-btn"
+)
+.forEach(btn=>{
 
-document.getElementById("completed")
-.innerText = completed;
+btn.classList
+.remove(
+"active"
+);
 
-document.getElementById("percent")
-.innerText =
-percentage.toFixed(1);
+});
 
-document.getElementById("progressBar")
-.style.width =
-percentage + "%";
+button
+.classList
+.add(
+"active"
+);
+
+updateProgress();
+
+renderRooms();
 
 }
 
 function reportDefect(
-button,
 room,
-item
+item,
+key,
+button
 ){
 
 const remark =
-prompt("Describe defect:");
+prompt(
+"Describe Defect:"
+);
 
-if(!remark) return;
+if(
+!remark
+)
+return;
 
-const severity =
+let severity =
 prompt(
 "Severity: Critical / Major / Minor"
 );
+
+if(
+!severity
+)
+severity =
+"Major";
+
+const oldIndex =
+defects.findIndex(
+d=>d.key===key
+);
+
+if(
+oldIndex>=0
+){
+
+defects[
+oldIndex
+] = {
+
+room,
+item,
+key,
+remark,
+severity
+
+};
+
+}else{
 
 defects.push({
 
 room,
 item,
+key,
 remark,
 severity
 
 });
 
-localStorage.setItem(
-"inspectionDefects",
-JSON.stringify(defects)
+}
+
+inspectionData[
+key
+] =
+"DEFECT";
+
+localStorage
+.setItem(
+"inspectionData",
+JSON.stringify(
+inspectionData
+)
 );
 
-mark(button);
+localStorage
+.setItem(
+"inspectionDefects",
+JSON.stringify(
+defects
+)
+);
+
+const parent =
+button
+.parentElement;
+
+parent
+.querySelectorAll(
+".status-btn"
+)
+.forEach(btn=>{
+
+btn.classList
+.remove(
+"active"
+);
+
+});
+
+button
+.classList
+.add(
+"active"
+);
 
 updateDefects();
+
+updateProgress();
+
+renderRooms();
+
+}
+
+function editDefect(
+index
+){
+
+const defect =
+defects[index];
+
+const remark =
+prompt(
+"Edit Remark",
+defect.remark
+);
+
+if(
+remark===null
+)
+return;
+
+const severity =
+prompt(
+"Edit Severity",
+defect.severity
+);
+
+if(
+severity===null
+)
+return;
+
+defects[index]
+.remark =
+remark;
+
+defects[index]
+.severity =
+severity;
+
+localStorage
+.setItem(
+"inspectionDefects",
+JSON.stringify(
+defects
+)
+);
+
+updateDefects();
+
+}
+
+function deleteDefect(
+index
+){
+
+const defect =
+defects[index];
+
+delete
+inspectionData[
+defect.key
+];
+
+defects.splice(
+index,
+1
+);
+
+localStorage
+.setItem(
+"inspectionDefects",
+JSON.stringify(
+defects
+)
+);
+
+localStorage
+.setItem(
+"inspectionData",
+JSON.stringify(
+inspectionData
+)
+);
+
+updateDefects();
+
+updateProgress();
+
+renderRooms();
 
 }
 
 function updateDefects(){
 
 const list =
-document.getElementById("defectList");
+document
+.getElementById(
+"defectList"
+);
 
-if(defects.length===0){
+if(
+defects.length===0
+){
 
-list.innerHTML =
-"No defects recorded.";
+list.innerHTML=
+"No defects found.";
 
 return;
 
 }
 
-list.innerHTML="";
+list.innerHTML=
+"";
 
-defects.forEach((d,index)=>{
+const grouped =
+{};
 
-const card =
-document.createElement("div");
+defects.forEach(
+defect=>{
 
-card.className =
-"defect-card";
+if(
+!grouped[
+defect.room
+]
+){
 
-card.innerHTML = `
-<b>#${index+1}</b><br>
-
-<b>Room:</b> ${d.room}<br>
-
-<b>Item:</b> ${d.item}<br>
-
-<b>Severity:</b> ${d.severity}<br>
-
-<b>Remark:</b> ${d.remark}
-`;
-
-list.appendChild(card);
-
-});
+grouped[
+defect.room
+] = [];
 
 }
 
+grouped[
+defect.room
+]
+.push(
+defect
+);
+
+});
+
+for(
+const room
+in grouped
+){
+
+const roomDiv =
+document
+.createElement(
+"div"
+);
+
+roomDiv.className =
+"defect-room";
+
+roomDiv.innerHTML =
+
+`
+<h3>
+${room}
+(
+${grouped[
+room
+].length}
+)
+</h3>
+`;
+
+grouped[
+room
+].forEach(
+defect=>{
+
+const index =
+defects
+.indexOf(
+defect
+);
+
+roomDiv
+.innerHTML +=
+
+`
+<div
+class=
+"defect-card">
+
+<b>
+${defect.item}
+</b>
+
+<br>
+
+Severity:
+${defect.severity}
+
+<br>
+
+${defect.remark}
+
+<div
+class=
+"defect-actions">
+
+<button
+class=
+"small-btn"
+
+onclick=
+"editDefect(
+${index}
+)">
+
+✏ Edit
+
+</button>
+
+<button
+class=
+"small-btn"
+
+onclick=
+"deleteDefect(
+${index}
+)">
+
+🗑 Delete
+
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+list
+.appendChild(
+roomDiv
+);
+
+}
+
+}
+
+function updateProgress(){
+
+completed =
+Object
+.keys(
+inspectionData
+)
+.length;
+
+document
+.getElementById(
+"completed"
+)
+.innerText =
+completed;
+
+const percent =
+(
+completed/
+total
+)
+*100;
+
+document
+.getElementById(
+"percent"
+)
+.innerText =
+percent
+.toFixed(1);
+
+document
+.getElementById(
+"progressBar"
+)
+.style.width =
+percent +
+"%";
+
+}
+
+updateProgress();
+
 updateDefects();
+
+renderRooms();
+
+document
+.querySelectorAll(
+"input"
+)
+.forEach(
+input=>{
+
+input
+.addEventListener(
+"change",
+()=>{
+
+const data = {
+
+project:
+document
+.getElementById(
+"projectName"
+).value,
+
+tower:
+document
+.getElementById(
+"tower"
+).value,
+
+unit:
+document
+.getElementById(
+"unitNo"
+).value,
+
+owner:
+document
+.getElementById(
+"ownerName"
+).value,
+
+inspector:
+document
+.getElementById(
+"inspectorName"
+).value
+
+};
+
+localStorage
+.setItem(
+"propertyData",
+JSON.stringify(
+data
+)
+);
+
+});
+
+});
+
+const propertyData =
+JSON.parse(
+localStorage
+.getItem(
+"propertyData"
+)
+) || {};
+
+document
+.getElementById(
+"projectName"
+).value =
+propertyData.project
+|| "";
+
+document
+.getElementById(
+"tower"
+).value =
+propertyData.tower
+|| "";
+
+document
+.getElementById(
+"unitNo"
+).value =
+propertyData.unit
+|| "";
+
+document
+.getElementById(
+"ownerName"
+).value =
+propertyData.owner
+|| "";
+
+document
+.getElementById(
+"inspectorName"
+).value =
+propertyData.inspector
+|| "";
 
 </script>
 
 </body>
+
 </html>
+  
