@@ -1,11 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Building Inspection Portal</title>
 
@@ -28,32 +25,39 @@ background:#1F4E78;
 color:white;
 padding:20px;
 border-radius:15px;
-margin-bottom:20px;
+margin-bottom:15px;
 }
 
-.header h1{
-margin-bottom:5px;
-}
-
-.summary{
+.summary,
+.form-card,
+#defectPanel{
 background:white;
 padding:15px;
 border-radius:15px;
-margin-bottom:20px;
+margin-bottom:15px;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+border:1px solid #ccc;
+border-radius:6px;
 }
 
 .progress{
 width:100%;
-height:24px;
 background:#ddd;
-border-radius:20px;
+height:24px;
+border-radius:50px;
 overflow:hidden;
 margin-top:10px;
 }
 
 .progress-bar{
-height:100%;
 width:0%;
+height:100%;
 background:#28a745;
 transition:.3s;
 }
@@ -61,8 +65,8 @@ transition:.3s;
 .room-grid{
 display:grid;
 grid-template-columns:
-repeat(auto-fit,minmax(140px,1fr));
-gap:15px;
+repeat(auto-fit,minmax(150px,1fr));
+gap:12px;
 }
 
 .room-card{
@@ -72,8 +76,7 @@ border-radius:12px;
 text-align:center;
 cursor:pointer;
 font-weight:bold;
-box-shadow:
-0 2px 8px rgba(0,0,0,.1);
+box-shadow:0 2px 6px rgba(0,0,0,.1);
 }
 
 .room-card:hover{
@@ -88,20 +91,17 @@ margin-top:20px;
 .item{
 background:white;
 padding:12px;
+border-radius:8px;
 margin-bottom:10px;
-border-radius:10px;
-}
-
-.buttons{
-margin-top:10px;
 }
 
 button{
 border:none;
-padding:8px 15px;
-margin-right:5px;
+padding:10px 15px;
 border-radius:6px;
 cursor:pointer;
+margin-right:5px;
+margin-top:5px;
 }
 
 .ok{
@@ -122,20 +122,35 @@ color:white;
 .back{
 background:#1F4E78;
 color:white;
-margin-bottom:20px;
+margin-bottom:15px;
+}
+
+.defect-card{
+border-left:5px solid red;
+background:#fff7f7;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
 }
 
 </style>
-
 </head>
-
 <body>
 
 <div class="header">
-
 <h1>🏗 Building Inspection Portal</h1>
-
 <p>Building Handover Inspection System</p>
+</div>
+
+<div class="form-card">
+
+<h3>Property Details</h3>
+
+<input id="projectName" placeholder="Project Name">
+
+<input id="unitNo" placeholder="Flat / Villa Number">
+
+<input id="inspectorName" placeholder="Inspector Name">
 
 </div>
 
@@ -144,52 +159,29 @@ margin-bottom:20px;
 <h3>Inspection Progress</h3>
 
 <p>
-
 Completed:
-<span id="completed">
-0
-</span>
-
+<span id="completed">0</span>
 /
-
-<span id="total">
-0
-</span>
-
+<span id="total">0</span>
 </p>
 
 <div class="progress">
-
-<div
-id="progressBar"
-class="progress-bar">
-</div>
-
+<div id="progressBar" class="progress-bar"></div>
 </div>
 
 <p style="margin-top:10px;">
-
 Completion:
-<span id="percent">
-0
-</span>%
-
+<span id="percent">0</span>%
 </p>
 
 </div>
 
-<div id="rooms" class="room-grid">
-</div>
+<div id="rooms" class="room-grid"></div>
 
-<div id="checklist"
-class="checklist">
+<div id="checklist" class="checklist">
 
-<button
-class="back"
-onclick="showRooms()">
-
+<button class="back" onclick="showRooms()">
 ← Back To Rooms
-
 </button>
 
 <h2 id="roomTitle"></h2>
@@ -197,17 +189,17 @@ onclick="showRooms()">
 <div id="roomItems"></div>
 
 </div>
-<div id="defectPanel"
-style="
-display:none;
-margin-top:20px;
-">
+
+<div id="defectPanel">
 
 <h2>⚠ Defect Register</h2>
 
-<div id="defectList"></div>
+<div id="defectList">
+No defects recorded.
+</div>
 
 </div>
+
 <script>
 
 const checklist = {
@@ -248,24 +240,26 @@ const checklist = {
 ],
 
 "🛏 Bedroom 1":[
-"Tile Alignment",
-"Paint",
 "Wardrobe",
 "Mirror",
-"Window Lock"
+"Window Lock",
+"Paint",
+"Tiles"
 ],
 
 "🛏 Master Bedroom":[
-"Paint",
 "Wardrobe",
-"Window",
+"Mirror",
+"Paint",
+"Fan",
 "Lights"
 ],
 
 "🛏 Guest Bedroom":[
-"Paint",
 "Wardrobe",
 "Mirror",
+"Paint",
+"Fan",
 "Lights"
 ]
 
@@ -274,26 +268,17 @@ const checklist = {
 let completed = 0;
 let total = 0;
 
-let defects = [];
-  const saved =
-localStorage.getItem(
-"inspectionDefects"
-);
+let defects =
+JSON.parse(
+localStorage.getItem("inspectionDefects")
+) || [];
 
-if(saved){
-
-defects =
-JSON.parse(saved);
-
-}
 for(let room in checklist){
-
 total += checklist[room].length;
-
 }
 
-document.getElementById("total")
-.innerText = total;
+document.getElementById("total").innerText =
+total;
 
 const roomsDiv =
 document.getElementById("rooms");
@@ -307,7 +292,7 @@ card.className = "room-card";
 
 card.innerHTML = room;
 
-card.onclick=()=>openRoom(room);
+card.onclick = ()=>openRoom(room);
 
 roomsDiv.appendChild(card);
 
@@ -317,63 +302,41 @@ function openRoom(room){
 
 roomsDiv.style.display="none";
 
-document
-.getElementById("checklist")
+document.getElementById("checklist")
 .style.display="block";
 
-document
-.getElementById("roomTitle")
-.innerText=room;
+document.getElementById("roomTitle")
+.innerText = room;
 
 const container =
-document
-.getElementById("roomItems");
+document.getElementById("roomItems");
 
 container.innerHTML="";
 
 checklist[room].forEach(item=>{
 
-const div=
+const div =
 document.createElement("div");
 
 div.className="item";
 
-div.innerHTML=
+div.innerHTML = `
+<h4>${item}</h4>
 
-`
-<b>${item}</b>
-
-<div class="buttons">
-
-<button
-class="ok"
+<button class="ok"
 onclick="mark(this)">
-
-OK
-
+✅ OK
 </button>
 
-<button
-class="defect"
-onclick="reportDefect(
-this,
-'${room}',
-'${item}'
-)">
-
-DEFECT
-
+<button class="defect"
+onclick="reportDefect(this,'${room}','${item}')">
+❌ Defect
 </button>
 
-<button
-class="na"
+<button class="na"
 onclick="mark(this)">
-
-N/A
-
+⚪ N/A
 </button>
-
-</div>
 `;
 
 container.appendChild(div);
@@ -386,45 +349,35 @@ function showRooms(){
 
 roomsDiv.style.display="grid";
 
-document
-.getElementById("checklist")
+document.getElementById("checklist")
 .style.display="none";
 
 }
 
 function mark(button){
 
-if(
-button.dataset.done
-)return;
+if(button.dataset.done) return;
 
-button.dataset.done=true;
+button.dataset.done = true;
 
 completed++;
 
-document
-.getElementById("completed")
-.innerText=
-completed;
+const percentage =
+(completed/total)*100;
 
-const percentage=
+document.getElementById("completed")
+.innerText = completed;
 
-(
-completed/
-total
-)*100;
-
-document
-.getElementById("percent")
-.innerText=
+document.getElementById("percent")
+.innerText =
 percentage.toFixed(1);
 
-document
-.getElementById("progressBar")
-.style.width=
-percentage+"%";
+document.getElementById("progressBar")
+.style.width =
+percentage + "%";
 
 }
+
 function reportDefect(
 button,
 room,
@@ -432,75 +385,69 @@ item
 ){
 
 const remark =
-prompt(
-"Describe the defect:"
-);
+prompt("Describe defect:");
 
 if(!remark) return;
+
+const severity =
+prompt(
+"Severity: Critical / Major / Minor"
+);
 
 defects.push({
 
 room,
 item,
-remark
+remark,
+severity
 
 });
 
 localStorage.setItem(
 "inspectionDefects",
-JSON.stringify(
-defects
-)
+JSON.stringify(defects)
 );
 
 mark(button);
 
-updateDefectRegister();
+updateDefects();
 
-}function updateDefectRegister(){
+}
 
-const panel =
-document.getElementById(
-"defectPanel"
-);
-
-panel.style.display="block";
+function updateDefects(){
 
 const list =
-document.getElementById(
-"defectList"
-);
+document.getElementById("defectList");
+
+if(defects.length===0){
+
+list.innerHTML =
+"No defects recorded.";
+
+return;
+
+}
 
 list.innerHTML="";
 
-defects.forEach(
-(defect,index)=>{
+defects.forEach((d,index)=>{
 
 const card =
 document.createElement("div");
 
 card.className =
-"item";
+"defect-card";
 
-card.innerHTML =
+card.innerHTML = `
+<b>#${index+1}</b><br>
 
-`
-<b>#${index+1}</b>
+<b>Room:</b> ${d.room}<br>
 
-<br>
+<b>Item:</b> ${d.item}<br>
 
-Room:
-${defect.room}
+<b>Severity:</b> ${d.severity}<br>
 
-<br>
-
-Item:
-${defect.item}
-
-<br>
-
-Remark:
-${defect.remark}
+<b>Remark:</b> ${d.remark}
 `;
 
 list.appendChild(card);
@@ -508,23 +455,9 @@ list.appendChild(card);
 });
 
 }
-  textarea{
-width:100%;
-padding:10px;
-margin-top:10px;
-}
 
-#defectPanel{
-background:white;
-padding:15px;
-border-radius:15px;
-}
+updateDefects();
 
-#defectList .item{
-border-left:4px solid red;
-}
-
-  
 </script>
 
 </body>
