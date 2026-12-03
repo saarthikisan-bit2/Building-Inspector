@@ -24,7 +24,7 @@ const checklist = {
 
 "Civil":[
 "Tile Alignment",
-"Grouting",
+"Tile Grouting",
 "Broken Tiles",
 "Putty",
 "Paint",
@@ -36,14 +36,21 @@ const checklist = {
 "Fan-2",
 "Lights",
 "Switch Boards",
-"DB Box Door"
+"DB Box Door",
+"Panel Above DB"
 ],
 
 "UPVC":[
-"Alignment",
+"Door Alignment",
 "Glass Condition",
 "Lock",
-"Mosquito Net"
+"Mosquito Net",
+"Silicone Filling"
+],
+
+"Miscellaneous":[
+"Curtain Rods",
+"Curtain Rod Holders"
 ]
 
 },
@@ -51,14 +58,34 @@ const checklist = {
 "🍳 Kitchen":{
 
 "Civil":[
-"Granite",
-"Tiles",
+"Granite Alignment",
+"Granite Moulding",
+"Granite Filling",
+"Tile Alignment",
+"Tile Grouting",
+"Broken Tiles",
 "Putty",
 "Paint"
 ],
 
+"Ultrafresh":[
+"Cabinet Alignment",
+"Shutters",
+"Drawers",
+"Handles",
+"Locks",
+"Container Holder",
+"Cutlery Holder",
+"Dish Holder",
+"Tray Unit",
+"Shelf Alignment",
+"Cabinet Lights"
+],
+
 "Plumbing":[
-"Sink",
+"Sink Fixing",
+"Leakage Check",
+"Kitchen Tap",
 "RO Connection",
 "RO Dispenser",
 "Geyser Connection"
@@ -68,47 +95,81 @@ const checklist = {
 "Fan",
 "Lights",
 "Switch Boards",
-"Exhaust"
+"Exhaust",
+"RO Point",
+"Geyser Point",
+"Cabinet Light Point"
 ],
 
 "UPVC":[
 "Door Alignment",
+"Window Alignment",
 "Glass Condition",
-"Lock"
+"Lock",
+"Silicone Filling"
 ]
 
-}
+},
 
-};
+"📦 Storage":{
+
+"Civil":[
+"Putty",
+"Paint",
+"Finishing"
+],
+
+"Carpentry":[
+"Door Alignment",
+"Door Finish"
+]
+
+},
+
 "🛏 Bedroom 1":{
 
 "Civil":[
 "Tile Alignment",
 "Tile Grouting",
-"Skirting",
+"Broken Tiles",
 "Putty",
-"Paint"
+"Paint",
+"Skirting"
 ],
 
 "Electrical":[
 "Fan",
 "Lights",
-"Switch Boards"
+"Switch Boards",
+"Dummy Boards"
 ],
 
 "UPVC":[
 "Window Alignment",
 "Mosquito Net",
-"Glass Condition"
+"Glass Condition",
+"Lock"
 ],
 
 "Carpentry":[
 "Main Door",
+"Balcony Door",
 "Mirror",
 "Ply Finish"
+],
+
+"Ultrafresh":[
+"Wardrobe Shutters",
+"Drawers",
+"Locks",
+"Handles",
+"Hanging Rod-1",
+"Hanging Rod-2",
+"Tower Bolts"
 ]
 
 },
+
 "🛏 Master Bedroom":{
 
 "Civil":[
@@ -119,27 +180,126 @@ const checklist = {
 "Electrical":[
 "Fan",
 "Swing Fan",
-"Lights"
+"Lights",
+"Switch Boards",
+"Dummy Boards"
 ],
 
 "UPVC":[
-"Window",
-"Mosquito Net"
+"Window Alignment",
+"Mosquito Net",
+"Glass Condition",
+"Lock"
+],
+
+"Carpentry":[
+"Main Door",
+"Mirror"
 ],
 
 "Ultrafresh":[
-"Wardrobe",
-"Shutters",
+"Wardrobe Shutters",
 "Drawers",
-"Handles"
+"Locks",
+"Handles",
+"Hanging Rod-1",
+"Hanging Rod-2",
+"Tower Bolts",
+"Color Matching"
 ]
 
 },
+
+"🛏 Guest Bedroom":{
+
+"Civil":[
+"Putty",
+"Paint"
+],
+
+"Electrical":[
+"Fan",
+"Swing Fan",
+"Lights",
+"Switch Boards",
+"Dummy Boards"
+],
+
+"UPVC":[
+"Window Alignment",
+"Mosquito Net",
+"Glass Condition",
+"Lock"
+],
+
+"Carpentry":[
+"Main Door",
+"Mirror"
+],
+
+"Ultrafresh":[
+"Wardrobe Shutters",
+"Drawers",
+"Locks",
+"Handles",
+"Hanging Rod-1",
+"Hanging Rod-2",
+"Tower Bolts",
+"Color Matching"
+]
+
+},
+
 "🚿 Common Bathroom":{
 
 "Plumbing":[
 "Drain",
 "Basin",
+"Mirror",
+"Tap-1",
+"Tap-2",
+"Mixer",
+"Shower Head",
+"Jet Spray",
+"WC",
+"Flush Button",
+"Towel Holder-1",
+"Towel Holder-2",
+"Paper Holder",
+"Soap Holder"
+],
+
+"Electrical":[
+"Mirror Light",
+"Exhaust",
+"Geyser",
+"Geyser Connection"
+],
+
+"UPVC":[
+"Door Lock",
+"Door Holder",
+"Window Alignment",
+"Glass Condition",
+"Silicone Grouting"
+],
+
+"Civil":[
+"Tile Alignment",
+"Tile Grouting",
+"Granite Grouting",
+"Broken Tiles",
+"Granite Sink Filling"
+]
+
+},
+
+"🚿 Bedroom 1 Bathroom":{
+
+"Plumbing":[
+"Drain",
+"Basin",
+"Mirror",
 "Tap-1",
 "Tap-2",
 "Mixer",
@@ -168,5 +328,94 @@ const checklist = {
 "Granite Grouting"
 ]
 
+},
+
+"🚿 Master Bathroom":{
+
+"Plumbing":[
+"Drain",
+"Basin",
+"Mixer",
+"Shower Head",
+"Jet Spray",
+"WC",
+"Flush Button"
+],
+
+"Electrical":[
+"Mirror Light",
+"Exhaust",
+"Geyser"
+],
+
+"UPVC":[
+"Door Lock",
+"Door Holder"
+],
+
+"Civil":[
+"Tile Alignment",
+"Tile Grouting",
+"Granite Grouting"
+]
+
+},
+
+"🚿 Guest Bathroom":{
+
+"Plumbing":[
+"Drain",
+"Basin",
+"Mixer",
+"Shower Head",
+"Jet Spray",
+"WC",
+"Flush Button"
+],
+
+"Electrical":[
+"Mirror Light",
+"Exhaust",
+"Geyser"
+],
+
+"UPVC":[
+"Door Lock",
+"Door Holder"
+],
+
+"Civil":[
+"Tile Alignment",
+"Tile Grouting",
+"Granite Grouting"
+]
+
+},
+
+"🏢 Main Balcony":{
+
+"Civil":[
+"Granite Flooring",
+"Granite Joint Filling",
+"Drain Slope",
+"Drain Functionality"
+],
+
+"Electrical":[
+"Lights",
+"Washing Machine Point"
+],
+
+"Plumbing":[
+"Washing Machine Tap"
+],
+
+"Structural":[
+"SS Railing",
+"Shaft Finish",
+"Shaft Door"
+]
+
 }
 
+};
