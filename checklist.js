@@ -80,3 +80,93 @@ const checklist = {
 }
 
 };
+"🛏 Bedroom 1":{
+
+"Civil":[
+"Tile Alignment",
+"Tile Grouting",
+"Skirting",
+"Putty",
+"Paint"
+],
+
+"Electrical":[
+"Fan",
+"Lights",
+"Switch Boards"
+],
+
+"UPVC":[
+"Window Alignment",
+"Mosquito Net",
+"Glass Condition"
+],
+
+"Carpentry":[
+"Main Door",
+"Mirror",
+"Ply Finish"
+]
+
+},
+"🛏 Master Bedroom":{
+
+"Civil":[
+"Putty",
+"Paint"
+],
+
+"Electrical":[
+"Fan",
+"Swing Fan",
+"Lights"
+],
+
+"UPVC":[
+"Window",
+"Mosquito Net"
+],
+
+"Ultrafresh":[
+"Wardrobe",
+"Shutters",
+"Drawers",
+"Handles"
+]
+
+},
+"🚿 Common Bathroom":{
+
+"Plumbing":[
+"Drain",
+"Basin",
+"Tap-1",
+"Tap-2",
+"Mixer",
+"Shower Head",
+"Jet Spray",
+"WC",
+"Flush Button"
+],
+
+"Electrical":[
+"Mirror Light",
+"Exhaust",
+"Geyser"
+],
+
+"UPVC":[
+"Door Lock",
+"Door Holder",
+"Window",
+"Glass Condition"
+],
+
+"Civil":[
+"Tile Alignment",
+"Tile Grouting",
+"Granite Grouting"
+]
+
+},
+
