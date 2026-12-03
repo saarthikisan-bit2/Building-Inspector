@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Building Inspection Portal</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:20px;
+background:#f5f5f5;
+}
+
+.room{
+background:white;
+padding:15px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+padding:8px;
+border-bottom:1px solid #eee;
+}
+
+select{
+padding:5px;
+}
+
+h1{
+text-align:center;
+}
+
+button{
+background:#0078d4;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+#summary{
+background:white;
+padding:15px;
+margin-bottom:20px;
+border-radius:10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Building Inspection Portal</h1>
+
+<div id="summary">
+<h3>Inspection Summary</h3>
+<p>Total Checks: <span id="total">0</span></p>
+<p>Completed: <span id="completed">0</span></p>
+<p>Completion %: <span id="percentage">0</span>%</p>
+</div>
+
+<div id="rooms"></div>
+
+<script>
+
+const checklist = {
+
+Entrance:[
+"Door Alignment",
+"Painting",
+"Polish",
+"Door Lock",
+"Door Handle",
+"Magic Eye",
+"Door Bell",
+"Door Stopper",
+"Tower Bolt"
+],
+
+Hall:[
+"Tile Alignment",
+"Grouting",
+"Broken Tiles",
+"Putty",
+"Paint",
+"Skirting",
+"Fan",
+"Lights",
+"Switch Boards"
+],
+
+Kitchen:[
+"Granite",
+"Cabinets",
+"Sink",
+"RO Connection",
+"Geyser Connection",
+"Exhaust"
+]
+
+};
+
+const roomsDiv =
+document.getElementById('rooms');
+
+let totalChecks = 0;
+
+for(const room in checklist){
+
+const roomDiv =
+document.createElement('div');
+
+roomDiv.className='room';
+
+roomDiv.innerHTML=
+`<h2>${room}</h2>`;
+
+checklist[room].forEach(item=>{
+
+totalChecks++;
+
+const row =
+document.createElement('div');
+
+row.className='item';
+
+row.innerHTML=
+`
+<span>${item}</span>
+
+<select onchange="updateSummary()">
+<option value="">Pending</option>
+<option value="OK">OK</option>
+<option value="NOT OK">NOT OK</option>
+<option value="NA">N/A</option>
+</select>
+`;
+
+roomDiv.appendChild(row);
+
+});
+
+roomsDiv.appendChild(roomDiv);
+
+}
+
+document.getElementById('total').innerText =
+totalChecks;
+
+function updateSummary(){
+
+const selects =
+document.querySelectorAll('select');
+
+let completed = 0;
+
+selects.forEach(select=>{
+if(select.value !== ''){
+completed++;
+}
+});
+
+document.getElementById('completed').innerText =
+completed;
+
+document.getElementById('percentage').innerText =
+((completed/totalChecks)*100).toFixed(1);
+
+}
+
+</script>
+
+</body>
+</html>
